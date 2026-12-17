@@ -1,0 +1,76 @@
+:root{
+  --bg:#faf6f0; --fg:#2b2118; --card:#fff; --accent:#7a3b1d; --accent-fg:#fff;
+  --line:#8a7a6a; --err:#a30000; --focus:#0b57d0;
+  font-size:100%;
+}
+body.hc{
+  --bg:#000; --fg:#fff; --card:#000; --accent:#ffeb3b; --accent-fg:#000;
+  --line:#fff; --err:#ff8a80; --focus:#00e5ff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--fg);line-height:1.6;font-size:1rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-fg);padding:.5rem 1rem;z-index:20}
+.skip:focus{left:0}
+a{color:var(--accent)}
+body.hc a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main:focus{outline:none}
+
+.site-header{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:2px solid var(--line)}
+.logo{margin:0;font-size:1.6rem}
+nav ul{list-style:none;display:flex;gap:1rem;margin:0;padding:0;align-items:center}
+.tools{display:flex;gap:.5rem}
+
+button{font:inherit;cursor:pointer;background:var(--accent);color:var(--accent-fg);border:2px solid var(--accent);border-radius:6px;padding:.5rem 1rem;min-height:44px}
+button:hover{filter:brightness(1.15)}
+button.close,.tools button,nav button{background:transparent;color:var(--fg);border-color:var(--fg)}
+.tools button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button.qty{min-width:44px;padding:.25rem .5rem}
+
+main{max-width:1100px;margin:0 auto;padding:1rem 1.5rem 3rem}
+.hero{padding:2rem 0}
+.hero h2{font-size:2rem;margin:0}
+h2{margin-top:2rem}
+
+.controls{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem}
+label{display:block;font-weight:bold;margin-bottom:.25rem}
+select,input{font:inherit;padding:.5rem;min-height:44px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);width:100%}
+select{width:auto;min-width:11rem}
+
+.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;height:100%}
+.card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;display:block}
+.card h3{margin:.25rem 0 0;font-size:1.15rem}
+.card p{margin:0}
+.price{font-weight:bold}
+.card .row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+
+dialog{max-width:640px;width:92%;border:3px solid var(--fg);border-radius:10px;background:var(--bg);color:var(--fg);padding:1.5rem}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h2{margin-top:0}
+dialog img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.actions{display:flex;gap:.75rem;justify-content:flex-end;margin-top:1rem;flex-wrap:wrap}
+
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid var(--line);padding:.5rem;text-align:left}
+td.num{white-space:nowrap}
+.field{margin-bottom:1rem}
+.err{display:block;color:var(--err);font-weight:bold;min-height:1.2em}
+input[aria-invalid="true"]{border-color:var(--err);border-width:3px}
+.confirm{border:2px solid var(--line);padding:1rem;border-radius:8px}
+footer{text-align:center;padding:1.5rem;border-top:2px solid var(--line)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Soft blurred room photo behind the page */
+body::before{content:"";position:fixed;inset:-20px;z-index:-1;
+  background:linear-gradient(rgba(250,246,240,.55),rgba(250,246,240,.55)),
+    url("https://unsplash.com/photos/_X8ScnC9vnY/download?force=true&w=1600") center/cover;
+  filter:blur(6px)}
+body.hc::before{display:none}
+/* Near-solid panels keep text readable over the photo */
+.site-header,main,footer{background:rgba(250,246,240,.93)}
+body.hc .site-header,body.hc main,body.hc footer{background:#000}
+main{margin-top:1.5rem;margin-bottom:1.5rem;border-radius:14px}
+footer ul{list-style:none;padding:0}

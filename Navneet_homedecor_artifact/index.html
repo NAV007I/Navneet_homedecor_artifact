@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haven &amp; Hearth Decor – Home decor for every room</title>
+<meta name="description" content="Haven &amp; Hearth Decor: an accessible home decor shop prototype.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <h1 class="logo">Haven &amp; Hearth Decor</h1>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#recommended">Recommended</a></li>
+      <li><button type="button" id="open-cart">Cart (<span id="cart-count">0</span>)</button></li>
+    </ul>
+  </nav>
+  <section class="tools" aria-label="Display settings">
+    <button type="button" id="contrast" aria-pressed="false">High contrast</button>
+    <button type="button" id="text-down" aria-label="Decrease text size">A−</button>
+    <button type="button" id="text-up" aria-label="Increase text size">A+</button>
+  </section>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <h2 id="hero-title">Make your house a home</h2>
+    <p>Hand-picked candles, cushions, vases and more.</p>
+  </section>
+
+  <section id="products" aria-labelledby="shop-title">
+    <h2 id="shop-title">Shop all products</h2>
+    <form class="controls" onsubmit="return false">
+      <div>
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="all">All</option>
+          <option value="Lighting">Lighting</option>
+          <option value="Textiles">Textiles</option>
+          <option value="Decor">Decor</option>
+        </select>
+      </div>
+      <div>
+        <label for="sort">Sort by price</label>
+        <select id="sort">
+          <option value="none">Featured</option>
+          <option value="asc">Low to high</option>
+          <option value="desc">High to low</option>
+        </select>
+      </div>
+    </form>
+    <p id="result-count" role="status"></p>
+    <ul id="product-list" class="grid"></ul>
+  </section>
+
+  <section id="recommended" aria-labelledby="rec-title">
+    <h2 id="rec-title">Recommended for you</h2>
+    <p id="rec-note">View a product's details and we will suggest similar items.</p>
+    <ul id="rec-list" class="grid"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Haven &amp; Hearth Decor – a student prototype. No real orders are taken.</p>
+  <details>
+    <summary>Photo credits</summary>
+    <p>Photos from Unsplash. <a href="https://unsplash.com/photos/_X8ScnC9vnY">Background photo</a>.</p>
+    <ul id="credits"></ul>
+  </details>
+</footer>
+
+<!-- Product details dialog -->
+<dialog id="detail-dialog" aria-labelledby="detail-title">
+  <h2 id="detail-title"></h2>
+  <div id="detail-body"></div>
+  <div class="actions">
+    <button type="button" id="detail-add">Add to cart</button>
+    <button type="button" class="close" data-close>Close</button>
+  </div>
+</dialog>
+
+<!-- Cart and checkout dialog -->
+<dialog id="cart-dialog" aria-labelledby="cart-title">
+  <h2 id="cart-title">Your cart</h2>
+  <div id="cart-body"></div>
+  <form id="checkout" novalidate hidden>
+    <h3>Checkout</h3>
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+      <span class="err" id="name-err"></span>
+    </div>
+    <div class="field">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+      <span class="err" id="email-err"></span>
+    </div>
+    <div class="field">
+      <label for="address">Delivery address</label>
+      <input id="address" name="address" type="text" autocomplete="street-address" required aria-describedby="address-err">
+      <span class="err" id="address-err"></span>
+    </div>
+    <div class="field">
+      <label for="postcode">Postcode (5–6 digits)</label>
+      <input id="postcode" name="postcode" type="text" inputmode="numeric" autocomplete="postal-code" required aria-describedby="postcode-err">
+      <span class="err" id="postcode-err"></span>
+    </div>
+    <button type="submit">Place order</button>
+  </form>
+  <div class="actions">
+    <button type="button" id="checkout-btn">Proceed to checkout</button>
+    <button type="button" class="close" data-close>Close</button>
+  </div>
+</dialog>
+
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<script src="script.js"></script>
+</body>
+</html>
